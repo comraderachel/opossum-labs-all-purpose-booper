@@ -28,10 +28,8 @@
 ||  file, You can obtain one at https://mozilla.org/MPL/2.0/.
 ||  The script is MPL-2.0 and must remain full permission and
 ||  source-visible if you redistribute it.
-||  This program is distributed in the hope that it will be useful,
-||  but WITHOUT ANY WARRANTY; without even the implied warranty of
-||  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-||  GNU General Public License for details.
+||  Distributed without any warranty; see the LICENSE file for
+||  the license terms and the Mozilla Public License for details.
 */
 
 // ########## CONSTANTS ##########
