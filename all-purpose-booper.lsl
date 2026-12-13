@@ -22,7 +22,12 @@
 ||      (capitalization does not matter), and the first texture in the
 ||      contents shapes the heart burst. Missing assets are skipped.
 ||  ========================================================================
-||  License: GNU GPL v3 - https://www.gnu.org/licenses/gpl-3.0.txt
+||  License: MPL-2.0 - https://mozilla.org/MPL/2.0/
+||  This Source Code Form is subject to the terms of the Mozilla Public
+||  License, v. 2.0. If a copy of the MPL was not distributed with this
+||  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+||  The script is MPL-2.0 and must remain full permission and
+||  source-visible if you redistribute it.
 ||  This program is distributed in the hope that it will be useful,
 ||  but WITHOUT ANY WARRANTY; without even the implied warranty of
 ||  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the

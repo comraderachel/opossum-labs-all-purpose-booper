@@ -1,7 +1,7 @@
 # Opossum Labs All Purpose Booper
 
 An open source head interaction script for Second Life furry avatars, licensed
-under the GNU GPL v3. Wear it on your head, and anyone who clicks gets a menu
+under MPL-2.0. Wear it on your head, and anyone who clicks gets a menu
 full of boops, pets, smooches, and more.
 
 This repo has everything you need to drop the script into your own object and
@@ -59,10 +59,11 @@ notecard name works.
 
 ## License
 
-GPL-3.0. This program is distributed in the hope that it will be useful, but
-WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
-FITNESS FOR A PARTICULAR PURPOSE. See the LICENSE file for details. Keep the
-code open if you share or modify it.
+MPL-2.0. This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. If a copy of the MPL was not distributed with this file, You
+can obtain one at https://mozilla.org/MPL/2.0/. See the LICENSE file for the
+full text. The script is MPL-2.0 and must remain full permission and
+source-visible if you redistribute it.
 
 A pre-assembled booper, with a full help notecard, is sold at the Opossum Labs
 store in Second Life.
