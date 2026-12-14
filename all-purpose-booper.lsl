@@ -19,8 +19,9 @@
 ||    - Anti-spoof: menu replies are only honored from the owner or
 ||      someone who touched recently, so scripted listeners cannot
 ||      fake button presses
-||    - Owner Settings: Lock, Pronouns, Consent, Sounds, Particles,
-||      Manual Blush, Help notecard, Reset
+||    - Owner Settings: Lock, Pronouns, Name, Consent, Sounds,
+||      Particles, Manual Blush, Help notecard, Reset
+||      (+ Trusted while consent checks are on)
 ||    - Settings persist across re-rez and script resets (linkset data)
 ||    - No bundled assets: a sound named like a button plays with it
 ||      (capitalization does not matter), and the first texture in the
@@ -37,8 +38,7 @@
 */
 
 // ########## CONSTANTS ##########
-integer BLUSH_CHANNEL    = 88;     // relay channel for the blush mesh c
-ommand
+integer BLUSH_CHANNEL    = 88;     // relay channel for the blush mesh command
 float   TOUCH_RANGE      = 15.0;   // max distance a non-owner touch is accepted from
 integer CONSENT_TIMEOUT  = 30;     // seconds an unanswered consent request lives
 integer TOUCH_COOLDOWN   = 8;      // seconds one visitor must wait between actions
@@ -55,8 +55,7 @@ string catForehead = "Pat|[toucher] gently pats [owner] on the head, ruffling [p
 
 string catNose = "Boop|[toucher] boops [owner][s] nose!|Beep|[toucher] touches [owner][s] li'l nose, making it beep?!|Nose Kiss|[toucher] presses a sweet kiss right on the tip of [owner][s] nose!|Lick|[toucher] licks [owner][s] nose playfully!|Smack|[toucher] smacks [owner][s] snout!|Bite|[toucher] bites [owner][s] poor nose! D:|Nuzzle|[toucher] nuzzles their nose against [owner][s] snoot affectionately.";
 
-string catEars = "Scritch|[toucher] reaches up and scritches [owner][s] ears affectionately.|Ear Flop|[toucher] flicks [owner][s] ear, watching it flop back into place.|Ear Nibble|[toucher] leans in and nibbles gently on [owner][s] ear.|Ear Flick|[toucher] flicks [owner] hard on the ear. Hey!|Whisper|[toucher] leans in close and whispers something sw
-eet directly into [owner][s] ear.|Flatten|[toucher] gently presses [owner][s] ears down flat against [pos] head.|Behind Ears|[toucher] scritches [owner] right behind the ears, making [pos] foot thump happily!";
+string catEars = "Scritch|[toucher] reaches up and scritches [owner][s] ears affectionately.|Ear Flop|[toucher] flicks [owner][s] ear, watching it flop back into place.|Ear Nibble|[toucher] leans in and nibbles gently on [owner][s] ear.|Ear Flick|[toucher] flicks [owner] hard on the ear. Hey!|Whisper|[toucher] leans in close and whispers something sweet directly into [owner][s] ear.|Flatten|[toucher] gently presses [owner][s] ears down flat against [pos] head.|Behind Ears|[toucher] scritches [owner] right behind the ears, making [pos] foot thump happily!";
 
 string catCheeks = "Slap|[toucher] slaps [owner] upside the head for being silly!|Rub|[toucher] lovingly rubs their cheek against [owner][s] cheek.|Pinch|[toucher] playfully pinches [owner][s] fluffy cheeks!|Groom|[toucher] licks and lovingly grooms the fur on [owner][s] cheeks.|Squish|[toucher] squishes [owner][s] cheeks together, squeezing [pos] muzzle!|Chin Rub|[toucher] scritches [owner] under the chin, making [obj] lean into it.|Kiss Cheek|[toucher] presses a warm kiss against [owner][s] soft cheek.";
 
@@ -70,8 +69,7 @@ string catNeck = "Scent|[toucher] nuzzles into [owner][s] neck, deeply taking in
 list categoriesList = ["Forehead", "Nose", "Ears", "Cheeks", "Muzzle", "Lips", "Neck"];
 
 string catData(integer cat) {
-    if (cat == 0) return cat
-Forehead;
+    if (cat == 0) return catForehead;
     if (cat == 1) return catNose;
     if (cat == 2) return catEars;
     if (cat == 3) return catCheeks;
@@ -136,8 +134,7 @@ string nameOf(key id) {
 // Toucher names always stay real display names.
 string ownerName() {
     if (gCustomName != "") return gCustomName;
-    return name
-Of(llGetOwner());
+    return nameOf(llGetOwner());
 }
 
 string phrase(string s, key id) {
@@ -191,8 +188,7 @@ savePrefs() {
     llLinksetDataWrite(PREF_PREFIX + "sub", pSub);
     llLinksetDataWrite(PREF_PREFIX + "obj", pObj);
     llLinksetDataWrite(PREF_PREFIX + "pos", pPos);
-    llLinksetDataWrite
-(PREF_PREFIX + "consent", (string)consentRequired);
+    llLinksetDataWrite(PREF_PREFIX + "consent", (string)consentRequired);
     llLinksetDataWrite(PREF_PREFIX + "sounds", (string)gSoundsOn);
     llLinksetDataWrite(PREF_PREFIX + "parts", (string)gParticlesOn);
     llLinksetDataWrite(PREF_PREFIX + "count", (string)gCount);
@@ -240,8 +236,7 @@ startListen(key who) {
 // mistaken for button presses. Cancelling the box sends nothing; the
 // leftover listener is removed on the next open or reply.
 openNameBox() {
-  
-  llListenRemove(gNameListen);
+    llListenRemove(gNameListen);
     gNameListen = llListen(comChannel - 1, "", llGetOwner(), "");
     llTextBox(llGetOwner(), "Type a nickname (blank = your display name):", comChannel - 1);
 }
@@ -328,8 +323,7 @@ showHearts() {
     list ps = [
         PSYS_PART_FLAGS,           PSYS_PART_INTERP_COLOR_MASK | PSYS_PART_INTERP_SCALE_MASK | PSYS_PART_EMISSIVE_MASK,
         PSYS_SRC_PATTERN,          PSYS_SRC_PATTERN_EXPLODE,
- 
-       PSYS_PART_START_ALPHA,     1.0,
+        PSYS_PART_START_ALPHA,     1.0,
         PSYS_PART_END_ALPHA,       0.0,
         PSYS_PART_START_COLOR,     <1.0, 0.0, 0.0>,
         PSYS_PART_END_COLOR,       <1.0, 0.2, 0.2>,
@@ -379,8 +373,7 @@ executeAction(string text, key toucher, string actionName) {
         gLastVisitor = toucher;
         gLastUntil = llGetUnixTime() + TOUCH_COOLDOWN;
     }
-   
- armTimer();
+    armTimer();
 }
 
 // Owner Help: gives the first notecard found in the contents, so any
@@ -434,8 +427,7 @@ showSettingsMenu() {
     string cStatus = "Consent: ON";
     if (!consentRequired) cStatus = "Consent: OFF"; // buttons show the CURRENT state; pressing toggles it
     string sStatus = "Sounds: On";
-    if (
-!gSoundsOn) sStatus = "Sounds: Off";
+    if (!gSoundsOn) sStatus = "Sounds: Off";
     string pStatus = "Particles: On";
     if (!gParticlesOn) pStatus = "Particles: Off";
     list b = ["Lock", "Pronouns", "Name", cStatus, sStatus, pStatus, "Manual Blush", "Help", "Reset", "BACK"];
@@ -494,8 +486,7 @@ default {
         startListen(llGetOwner());
         if (loadPrefs()) {
             llOwnerSay("All Purpose Booper configured and ready.");
-            state Operati
-onal;
+            state Operational;
         }
         llOwnerSay("Running setup - please answer the dialog.");
         llDialog(llGetOwner(), "Booper setup\n\nStep 1 - your pronouns:", ["He/Him", "She/Her", "They/Them"], comChannel);
@@ -548,8 +539,7 @@ onal;
     }
 }
 
-// ########
-## MAIN OPERATIONAL LOGIC STATE ##########
+// ########## MAIN OPERATIONAL LOGIC STATE ##########
 state Operational {
     state_entry() {
         comChannel = -(integer)(llFrand(999999999) + 1000000);
@@ -607,8 +597,7 @@ state Operational {
             if (message == "SETTINGS")     { showSettingsMenu(); return; }
             if (message == "Name")         { openNameBox(); return; }
             if (message == "Help")         { giveHelp(); return; }
-            if (message == "Trusted")     { if (consentRequired) sho
-wTrustedMenu(); return; }
+            if (message == "Trusted")     { if (consentRequired) showTrustedMenu(); return; }
             if (message == "Clear Trusted") {
                 if (consentRequired) {
                     llLinksetDataDelete(PREF_PREFIX + "trusted");
@@ -632,8 +621,7 @@ wTrustedMenu(); return; }
                 gBlushOn = TRUE;
                 llSay(BLUSH_CHANNEL, "blush|1.0");
                 armTimer();
-      
-          llOwnerSay("Blush test fired.");
+                llOwnerSay("Blush test fired.");
                 return;
             }
             if (message == "Reset") { clearPending(); clearPrefs(); llResetScript(); return; } // full factory reset
@@ -698,8 +686,7 @@ state Locked {
     }
 
     timer() {
-     
-   llSetTimerEvent(0);
+        llSetTimerEvent(0);
         blushAndHoverTick();
         armTimer();
     }

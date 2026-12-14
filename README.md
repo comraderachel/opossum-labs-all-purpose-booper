@@ -42,8 +42,7 @@ make your own booper. No assets or notecards required, just the script.
    Ensure that the Mono checkbox is checked.
 4. Wear the object as an attachment at the nose or wherever you want it,
    and move it into place with the edit menu.
-5. First run walk
-s the owner through pronouns and whether to approve each
+5. First run walks the owner through pronouns and whether to approve each
    interaction before it happens.
 6. Touch the booper. Visitors pick a target area, then an action. Owners get
    a SETTINGS button on the same menu.
