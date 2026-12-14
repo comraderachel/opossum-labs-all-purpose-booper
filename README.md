@@ -9,7 +9,7 @@ make your own booper. No assets or notecards required, just the script.
 
 ## What it does
 
-- 42 actions across seven target areas: Forehead, Nose, Ears, Cheeks,
+- 40 actions across seven target areas: Forehead, Nose, Ears, Cheeks,
   Muzzle, Lips, and Neck
 - Pronoun support for the wearer (He/Him, She/Her, They/Them); toucher text
   stays gender-neutral
@@ -19,9 +19,12 @@ make your own booper. No assets or notecards required, just the script.
   [pos], [s]
 - Consent system: the owner approves each visitor action, with a 30 second
   timeout, one request at a time, and a trusted list that skips the check
+- Anti-spoof: menu replies are only honored from the owner or someone who
+  touched recently, so scripted listeners cannot fake button presses
 - Boop counter with hover text ("<name> has been booped N times!"), saved
   across re-rezzes
-- A short cooldown so one visitor cannot spam actions
+- A short cooldown so one visitor cannot spam actions, and denied requests
+  take the same cooldown
 - Optional sounds: put a sound in the object's contents named the same as a
   button (capitalization does not matter) and it plays with that action
 - Optional particles: the first texture in the contents shapes the heart burst

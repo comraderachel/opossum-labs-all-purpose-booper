@@ -2,7 +2,7 @@
 ||  ========================================================================
 ||  OPOSSUM LABS ALL PURPOSE BOOPER
 ||  ========================================================================
-||  Version: 3.3 (deny cooldown, 2026-12-14)
+||  Version: 3.4 (toucher registry, 2026-12-14)
 ||
 ||  Features:
 ||    - Anatomy Categories: Forehead, Nose, Ears, Cheeks, Muzzle, Lips, Neck
@@ -16,6 +16,9 @@
 ||      saved in linkset data
 ||    - Cooldown on the last visitor to stop spamming; a denied
 ||      consent request takes the same cooldown
+||    - Anti-spoof: menu replies are only honored from the owner or
+||      someone who touched recently, so scripted listeners cannot
+||      fake button presses
 ||    - Owner Settings: Lock, Pronouns, Consent, Sounds, Particles,
 ||      Manual Blush, Help notecard, Reset
 ||    - Settings persist across re-rez and script resets (linkset data)
@@ -39,6 +42,7 @@ ommand
 float   TOUCH_RANGE      = 15.0;   // max distance a non-owner touch is accepted from
 integer CONSENT_TIMEOUT  = 30;     // seconds an unanswered consent request lives
 integer TOUCH_COOLDOWN   = 8;      // seconds one visitor must wait between actions
+integer TOUCHER_TTL     = 60;     // seconds a menu reply stays valid after a touch
 integer HOVER_TIME       = 10;     // seconds the boop counter floats after each action
 integer MAX_TRUSTED      = 16;     // trusted-list cap (skip-consent regulars)
 string  PREF_PREFIX      = "APB."; // linkset-data key prefix for saved settings
@@ -106,6 +110,7 @@ string  gPendingAction = "";
 integer gPendingUntil = 0;
 key     gLastVisitor = NULL_KEY;  // cooldown slot: the last non-owner to act
 integer gLastUntil = 0;
+list    gTouchers = [];         // recent touchers, stride 2: [key, expiry]
 
 // Dynamic Settings
 string  pSub = "they";
@@ -274,6 +279,31 @@ armTimer() {
     }
     if (wait > 0) llSetTimerEvent(wait);
     else llSetTimerEvent(0);
+}
+
+// ########## RECENT-TOUCHER REGISTRY (ANTI-SPOOF) ##########
+// Dialog replies are only honored from the owner or from keys that touched
+// the booper within TOUCHER_TTL seconds. A scripted listener never touches,
+// so it cannot pass, whatever channel it learned and speaks on.
+rememberToucher(key k) {
+    integer now = llGetUnixTime();
+    integer idx = llListFindList(gTouchers, [k]);
+    if (idx != -1) {
+        gTouchers = llListReplaceList(gTouchers, [now + TOUCHER_TTL], idx + 1, idx + 1);
+        return;
+    }
+    gTouchers += [k, now + TOUCHER_TTL];
+    if (llGetListLength(gTouchers) > 16) {
+        gTouchers = llListDeleteSubList(gTouchers, 0, 1);
+    }
+}
+
+// TRUE when k touched the booper recently and the entry has not expired.
+integer isRecentToucher(key k) {
+    integer idx = llListFindList(gTouchers, [k]);
+    if (idx == -1) return FALSE;
+    if (llGetUnixTime() >= llList2Integer(gTouchers, idx + 1)) return FALSE;
+    return TRUE;
 }
 
 clearPending() {
@@ -534,6 +564,7 @@ state Operational {
         for (i = 0; i < num; ++i) {
             key k = llDetectedKey(i);
             if (k == owner || llVecDist(llDetectedPos(i), llGetPos()) <= TOUCH_RANGE) {
+                rememberToucher(k);
                 showCategoryMenu(k);
             } else {
                 llRegionSayTo(k, 0, "Too far away - come closer to boop!");
@@ -546,6 +577,9 @@ state Operational {
 
         // --- Nickname textbox replies: OWNER ONLY (one-shot on comChannel - 1) ---
         if (channel == comChannel - 1) { handleNameReply(message); return; }
+
+        // --- Spoof gate: only the owner or a recent toucher can steer menus ---
+        if (id != owner && !isRecentToucher(id)) return;
 
         // --- Consent replies: OWNER ONLY ---
         if (message == "YES_ALLOW" || message == "TRUST_ALLOW" || message == "NO_DENY") {
