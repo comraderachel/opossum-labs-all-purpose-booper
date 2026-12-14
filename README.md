@@ -9,7 +9,7 @@ make your own booper. No assets or notecards required, just the script.
 
 ## What it does
 
-- 40 actions across seven target areas: Forehead, Nose, Ears, Cheeks,
+- 42 actions across seven target areas: Forehead, Nose, Ears, Cheeks,
   Muzzle, Lips, and Neck
 - Pronoun support for the wearer (He/Him, She/Her, They/Them); toucher text
   stays gender-neutral
@@ -68,3 +68,7 @@ source-visible if you redistribute it.
 
 A pre-assembled booper, with a full help notecard, is sold at the Opossum Labs
 store in Second Life.
+
+## Credits
+
+Most of this code was written by an AI coding assistant (Vibe, built by Mistral AI) using Mistral Large and GLM models; comraderachel directed the design, review, and field testing.
