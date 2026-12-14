@@ -289,7 +289,7 @@ rememberToucher(key k) {
     }
     gTouchers += [k, now + TOUCHER_TTL];
     if (llGetListLength(gTouchers) > 16) {
-        gTouchers = llListDeleteSubList(gTouchers, 0, 1);
+        gTouchers = llDeleteSubList(gTouchers, 0, 1);
     }
 }
 
