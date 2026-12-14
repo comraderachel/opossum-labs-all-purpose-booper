@@ -19,7 +19,8 @@ make your own booper. No assets or notecards required, just the script.
   [pos], [s]. The built-in texts store [toucher] and [owner] as @ and ~
   shorthand; both forms work
 - Consent system: the owner approves each visitor action, with a 30 second
-  timeout, one request at a time, and a trusted list that skips the check
+  timeout, one request at a time, a trusted list that skips the check, and
+  an instant reply when the owner is not in the region
 - Anti-spoof: menu replies are only honored from the owner or someone who
   touched recently, so scripted listeners cannot fake button presses
 - Boop counter with hover text ("<name> has been booped N times!"), saved
@@ -58,7 +59,8 @@ notecard name works.
 - One Mono script, 64 KB budget. The current feature set fits with a couple
   of KB of headroom, so test in-world before piling on new features.
 - One action category is open at a time, shared between visitors. Two people
-  clicking at the same moment can end up in the same category menu.
+  clicking at the same moment can end up in the same category menu; a
+  replaced menu answers with a "menu closed" note instead of silence
 - The script ships with no sounds or textures. Bring your own.
 
 ## License

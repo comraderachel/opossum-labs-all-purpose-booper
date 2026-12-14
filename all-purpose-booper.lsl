@@ -2,7 +2,7 @@
 ||  ========================================================================
 ||  OPOSSUM LABS ALL PURPOSE BOOPER
 ||  ========================================================================
-||  Version: 3.5 (tag shorthand memory cut, 2026-12-14)
+||  Version: 3.6 (stale-menu feedback + owner-absent consent guard, 2026-12-14)
 ||
 ||  Features:
 ||    - Anatomy Categories: Forehead, Nose, Ears, Cheeks, Muzzle, Lips, Neck
@@ -19,6 +19,9 @@
 ||    - Anti-spoof: menu replies are only honored from the owner or
 ||      someone who touched recently, so scripted listeners cannot
 ||      fake button presses
+||    - A closed or replaced menu says so instead of failing
+||      silently, and a consent request replies instantly when
+||      the owner is not in the region
 ||    - Owner Settings: Lock, Pronouns, Name, Consent, Sounds,
 ||      Particles, Manual Blush, Help notecard, Reset
 ||      (+ Trusted while consent checks are on)
@@ -397,6 +400,12 @@ requestConsent(key toucher, string actionName, string text) {
         llRegionSayTo(toucher, 0, "One request at a time - try again in a moment.");
         return;
     }
+    // A dialog to an absent owner vanishes silently; answer instantly instead
+    // of leaving the visitor waiting out the full 30 second timeout.
+    if (llGetAgentSize(llGetOwner()) == ZERO_VECTOR) {
+        llRegionSayTo(toucher, 0, ownerName() + " isn't around right now - try again later.");
+        return;
+    }
     gPendingToucher = toucher;
     gPendingMsg = text;
     gPendingAction = actionName;
@@ -413,7 +422,10 @@ resolveAction(key id, string actionName) {
         return;
     }
     string text = textFor(gCurrentCat, actionName);
-    if (text == "") return; // no category open, or stale/unknown button
+    if (text == "") { // no category open, or the open menu was replaced
+        llRegionSayTo(id, 0, "That menu closed - touch the booper again.");
+        return;
+    }
     if (id == llGetOwner() || !consentRequired || isTrusted(id)) {
         executeAction(text, id, actionName);
         return;

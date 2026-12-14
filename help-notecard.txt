@@ -1,5 +1,5 @@
 ============================================================
- OPOSSUM LABS / ALL PURPOSE BOOPER / Version 3.4 - Help Guide
+ OPOSSUM LABS / ALL PURPOSE BOOPER / Version 3.6 - Help Guide
 ============================================================
 
 WHAT IS THIS?
@@ -46,7 +46,9 @@ three buttons: YES_ALLOW lets it happen once, TRUST_ALLOW
 lets it happen and remembers that person as a trusted
 visitor, NO_DENY turns it down. If you do not answer within
 30 seconds, the request times out. Only one request waits at
-a time; extra ones are asked to try again.
+a time; extra ones are asked to try again. If you are not in
+the region, the visitor is told right away instead of waiting
+out the timeout.
 
 After a visitor action plays, that visitor has to wait a few
 seconds before their next one, so nobody can spam. The same
@@ -58,6 +60,10 @@ BACK returns to the target area menu.
 A menu stays live for about a minute after you touch the
 booper. If its buttons stop responding, touch the booper
 again for a fresh menu.
+
+If someone opens a different target area while your menu is
+still up, your old buttons will tell you the menu closed.
+Touch the booper again for a fresh one.
 
 Every visitor action adds to the boop count, which floats over
 the booper for about ten seconds before fading.
@@ -167,13 +173,21 @@ Told you are too far away       - Get within 15 meters of the
 Nothing happens when clicking   - The booper is probably locked.
 Menu buttons stop responding    - The menu expired. Touch the
                                   booper again for a fresh menu.
+A button says the menu closed   - Someone opened a different
+                                  target area after you did, or
+                                  the menu was replaced. Touch
+                                  the booper again for a fresh
+                                  menu.
 No sound or hearts               - Add your own sound or
                                   texture (see above), or switch
                                   Sounds or Particles back on in
                                   Settings.
 A visitor action never plays     - Consent is ON and the
                                   request timed out after 30
-                                  seconds unanswered.
+                                  seconds unanswered, or the
+                                  owner was not in the region
+                                  (the visitor is told right
+                                  away when that happens).
 Setup dialog keeps appearing     - The booper was reset, or it
                                   changed owners. This is
                                   expected.
