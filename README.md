@@ -9,7 +9,7 @@ make your own booper. No assets or notecards required, just the script.
 
 ## What it does
 
-- 42 actions across seven target areas: Forehead, Nose, Ears, Cheeks,
+- 40 actions across seven target areas: Forehead, Nose, Ears, Cheeks,
   Muzzle, Lips, and Neck
 - Pronoun support for the wearer (He/Him, She/Her, They/Them); toucher text
   stays gender-neutral
@@ -39,7 +39,8 @@ make your own booper. No assets or notecards required, just the script.
    Ensure that the Mono checkbox is checked.
 4. Wear the object as an attachment at the nose or wherever you want it,
    and move it into place with the edit menu.
-5. First run walks the owner through pronouns and whether to approve each
+5. First run walk
+s the owner through pronouns and whether to approve each
    interaction before it happens.
 6. Touch the booper. Visitors pick a target area, then an action. Owners get
    a SETTINGS button on the same menu.
