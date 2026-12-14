@@ -2,12 +2,12 @@
 ||  ========================================================================
 ||  OPOSSUM LABS ALL PURPOSE BOOPER
 ||  ========================================================================
-||  Version: 3.4 (toucher registry, 2026-12-14)
+||  Version: 3.5 (tag shorthand memory cut, 2026-12-14)
 ||
 ||  Features:
 ||    - Anatomy Categories: Forehead, Nose, Ears, Cheeks, Muzzle, Lips, Neck
 ||    - First-run setup: pronouns + consent style (re-run any time via Reset)
-||    - Pronoun substitution ([toucher], [owner], [sub], [obj], [pos], [s])
+||    - Pronoun substitution (@/[toucher], ~/[owner], [sub], [obj], [pos], [s])
 ||    - Custom nickname via Settings > Name, used in action text, consent
 ||      dialogs, and the counter (blank = your display name)
 ||    - Global consent system: owner approves each visitor action, 30 second
@@ -50,20 +50,21 @@ string  PREF_PREFIX      = "APB."; // linkset-data key prefix for saved settings
 // ########## ANATOMY CATEGORY DATA (PACKED STRINGS - MEMORY) ##########
 // One packed string per category: "Name|action text|Name|action text|...".
 // Names sit at even fields, texts at odd. No pipes inside the texts.
-// [toucher] = Person clicking | [owner] = You | [sub] = he/she/they | [obj] = him/her/them | [pos] = his/her/their
-string catForehead = "Pat|[toucher] gently pats [owner] on the head, ruffling [pos] fur.|Rest|[toucher] softly rests their forehead against [owner][s] forehead.|Kiss|[toucher] leans in and places a tender kiss right on [owner][s] forehead.|Bonk|[toucher] playfully bonks their head against [owner][s] forehead!|Noogie|[toucher] gives [owner] a playful, friendly noogie on top of [pos] head!";
+// Tags: @ = Person clicking ([toucher]) | ~ = You ([owner]) | [sub] = he/she/they | [obj] = him/her/them | [pos] = his/her/their
+// @ and ~ are the stored shorthand for the two long tags - the long forms still work.
+string catForehead = "Pat|@ gently pats ~ on the head, ruffling [pos] fur.|Rest|@ softly rests their forehead against ~[s] forehead.|Kiss|@ leans in and places a tender kiss right on ~[s] forehead.|Bonk|@ playfully bonks their head against ~[s] forehead!|Noogie|@ gives ~ a playful, friendly noogie on top of [pos] head!";
 
-string catNose = "Boop|[toucher] boops [owner][s] nose!|Beep|[toucher] touches [owner][s] li'l nose, making it beep?!|Nose Kiss|[toucher] presses a sweet kiss right on the tip of [owner][s] nose!|Lick|[toucher] licks [owner][s] nose playfully!|Smack|[toucher] smacks [owner][s] snout!|Bite|[toucher] bites [owner][s] poor nose! D:|Nuzzle|[toucher] nuzzles their nose against [owner][s] snoot affectionately.";
+string catNose = "Boop|@ boops ~[s] nose!|Beep|@ touches ~[s] li'l nose, making it beep?!|Nose Kiss|@ presses a sweet kiss right on the tip of ~[s] nose!|Lick|@ licks ~[s] nose playfully!|Smack|@ smacks ~[s] snout!|Bite|@ bites ~[s] poor nose! D:|Nuzzle|@ nuzzles their nose against ~[s] snoot affectionately.";
 
-string catEars = "Scritch|[toucher] reaches up and scritches [owner][s] ears affectionately.|Ear Flop|[toucher] flicks [owner][s] ear, watching it flop back into place.|Ear Nibble|[toucher] leans in and nibbles gently on [owner][s] ear.|Ear Flick|[toucher] flicks [owner] hard on the ear. Hey!|Whisper|[toucher] leans in close and whispers something sweet directly into [owner][s] ear.|Flatten|[toucher] gently presses [owner][s] ears down flat against [pos] head.|Behind Ears|[toucher] scritches [owner] right behind the ears, making [pos] foot thump happily!";
+string catEars = "Scritch|@ reaches up and scritches ~[s] ears affectionately.|Ear Flop|@ flicks ~[s] ear, watching it flop back into place.|Ear Nibble|@ leans in and nibbles gently on ~[s] ear.|Ear Flick|@ flicks ~ hard on the ear. Hey!|Whisper|@ leans in close and whispers something sweet directly into ~[s] ear.|Flatten|@ gently presses ~[s] ears down flat against [pos] head.|Behind Ears|@ scritches ~ right behind the ears, making [pos] foot thump happily!";
 
-string catCheeks = "Slap|[toucher] slaps [owner] upside the head for being silly!|Rub|[toucher] lovingly rubs their cheek against [owner][s] cheek.|Pinch|[toucher] playfully pinches [owner][s] fluffy cheeks!|Groom|[toucher] licks and lovingly grooms the fur on [owner][s] cheeks.|Squish|[toucher] squishes [owner][s] cheeks together, squeezing [pos] muzzle!|Chin Rub|[toucher] scritches [owner] under the chin, making [obj] lean into it.|Kiss Cheek|[toucher] presses a warm kiss against [owner][s] soft cheek.";
+string catCheeks = "Slap|@ slaps ~ upside the head for being silly!|Rub|@ lovingly rubs their cheek against ~[s] cheek.|Pinch|@ playfully pinches ~[s] fluffy cheeks!|Groom|@ licks and lovingly grooms the fur on ~[s] cheeks.|Squish|@ squishes ~[s] cheeks together, squeezing [pos] muzzle!|Chin Rub|@ scritches ~ under the chin, making [obj] lean into it.|Kiss Cheek|@ presses a warm kiss against ~[s] soft cheek.";
 
-string catMuzzle = "Lick Muzzle|[toucher] licks [owner][s] nose and then licks down [pos] muzzle.|Hold Snoot|[toucher] gently holds [owner][s] muzzle in their hands.|Muzzle Rub|[toucher] nuzzles [owner] affectionately, muzzle to muzzle.";
+string catMuzzle = "Lick Muzzle|@ licks ~[s] nose and then licks down [pos] muzzle.|Hold Snoot|@ gently holds ~[s] muzzle in their hands.|Muzzle Rub|@ nuzzles ~ affectionately, muzzle to muzzle.";
 
-string catLips = "Quick Peck|[toucher] presses a quick peck to [owner][s] lips.|Kiss|[toucher] kisses [owner] gently on the lips.|Deeply Kiss|[toucher] kisses [owner] deeply, exploring [pos] mouth with their tongue!|Playfully Bite|[toucher] playfully bites down on [owner][s] lip.|Make Out|[toucher] pulls [owner] close and passionately makes out with [obj]!";
+string catLips = "Quick Peck|@ presses a quick peck to ~[s] lips.|Kiss|@ kisses ~ gently on the lips.|Deeply Kiss|@ kisses ~ deeply, exploring [pos] mouth with their tongue!|Playfully Bite|@ playfully bites down on ~[s] lip.|Make Out|@ pulls ~ close and passionately makes out with [obj]!";
 
-string catNeck = "Scent|[toucher] nuzzles into [owner][s] neck, deeply taking in [pos] scent.|Collar Tug|[toucher] grabs [owner][s] collar and pulls [obj] in close.|Mark|[toucher] bites down on [owner][s] neck and shoulder, leaving a clear mating mark.|Purr Rub|[toucher] rubs against [owner][s] neck, causing [obj] to purr softly.|Nuzzle Neck|[toucher] buries their face into [owner][s] neck fluff.|Lick Neck|[toucher] runs their tongue up the side of [owner][s] neck.";
+string catNeck = "Scent|@ nuzzles into ~[s] neck, deeply taking in [pos] scent.|Collar Tug|@ grabs ~[s] collar and pulls [obj] in close.|Mark|@ bites down on ~[s] neck and shoulder, leaving a clear mating mark.|Purr Rub|@ rubs against ~[s] neck, causing [obj] to purr softly.|Nuzzle Neck|@ buries their face into ~[s] neck fluff.|Lick Neck|@ runs their tongue up the side of ~[s] neck.";
 
 // ########## CATEGORY ROUTER & ACCESSORS ##########
 list categoriesList = ["Forehead", "Nose", "Ears", "Cheeks", "Muzzle", "Lips", "Neck"];
@@ -138,6 +139,10 @@ string ownerName() {
 }
 
 string phrase(string s, key id) {
+    // Shorthand first (@ = toucher, ~ = owner) - the packed texts use it;
+    // the long tags still work for hand-edited texts.
+    s = llReplaceSubString(s, "@", nameOf(id), 0);
+    s = llReplaceSubString(s, "~", ownerName(), 0);
     s = llReplaceSubString(s, "[toucher]", nameOf(id), 0);
     s = llReplaceSubString(s, "[owner]", ownerName(), 0);
     s = llReplaceSubString(s, "[sub]", pSub, 0);

@@ -16,7 +16,8 @@ make your own booper. No assets or notecards required, just the script.
 - Custom nickname via Settings, used in the chat lines, consent dialogs, and
   the counter (blank falls back to your display name)
 - Text tags you can build phrases from: [toucher], [owner], [sub], [obj],
-  [pos], [s]
+  [pos], [s]. The built-in texts store [toucher] and [owner] as @ and ~
+  shorthand; both forms work
 - Consent system: the owner approves each visitor action, with a 30 second
   timeout, one request at a time, and a trusted list that skips the check
 - Anti-spoof: menu replies are only honored from the owner or someone who
