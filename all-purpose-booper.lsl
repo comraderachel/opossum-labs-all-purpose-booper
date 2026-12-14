@@ -2,7 +2,7 @@
 ||  ========================================================================
 ||  OPOSSUM LABS ALL PURPOSE BOOPER
 ||  ========================================================================
-||  Version: 3.2 (range notice, 2026-11-03)
+||  Version: 3.3 (deny cooldown, 2026-12-14)
 ||
 ||  Features:
 ||    - Anatomy Categories: Forehead, Nose, Ears, Cheeks, Muzzle, Lips, Neck
@@ -14,10 +14,10 @@
 ||      timeout, one request at a time, trusted list skips the check
 ||    - Boop counter with hover text ("<nickname> has been booped N times!"),
 ||      saved in linkset data
-||    - Cooldown on the last visitor to stop spamming
-||    - Owner Settings: Lock, Pronouns, Name, Consent, Sounds,
-||      Particles, Manual Blush, Help notecard, Reset
-||      (+ Trusted while consent checks are on)
+||    - Cooldown on the last visitor to stop spamming; a denied
+||      consent request takes the same cooldown
+||    - Owner Settings: Lock, Pronouns, Consent, Sounds, Particles,
+||      Manual Blush, Help notecard, Reset
 ||    - Settings persist across re-rez and script resets (linkset data)
 ||    - No bundled assets: a sound named like a button plays with it
 ||      (capitalization does not matter), and the first texture in the
@@ -552,6 +552,10 @@ state Operational {
             if (id != owner || gPendingToucher == NULL_KEY) return;
             if (message == "NO_DENY") {
                 llRegionSayTo(gPendingToucher, 0, ownerName() + " said no to that one.");
+                // A denied visitor takes the cooldown slot too, so they cannot
+                // chain fresh permission dialogs at deny-click speed.
+                gLastVisitor = gPendingToucher;
+                gLastUntil = llGetUnixTime() + TOUCH_COOLDOWN;
                 clearPending();
                 return;
             }
