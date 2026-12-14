@@ -1,0 +1,187 @@
+============================================================
+ OPOSSUM LABS / ALL PURPOSE BOOPER / Version 3.4 - Help Guide
+============================================================
+
+WHAT IS THIS?
+------------------------------------------------------------
+The All Purpose Booper is a wearable head interaction gadget
+for furry avatars. Anyone who clicks it gets a menu of
+playful and affectionate actions for your head: forehead, nose,
+ears, cheeks, muzzle, lips, and neck. You stay in control of
+what plays and who gets to do it.
+
+GETTING STARTED
+------------------------------------------------------------
+Wear it or rez it. The first time it runs, you get a short setup
+dialog:
+
+Step 1 - Choose your pronouns: He/Him, She/Her, or They/Them.
+         Your pronouns are used in the chat lines the booper
+         says about you. Visitors are always referred to as
+         they/them.
+
+Step 2 - Consent: ON or OFF. With consent ON, every visitor
+         action waits for your Allow first. With consent OFF,
+         actions play immediately.
+
+If you rez it on the ground by mistake, the booper will tell
+you it is meant to be worn, not left out.
+
+Depending on your head shape, the bubble may not line up with
+your nose out of the box. Right-click the booper and choose
+Edit, then drag it into the right spot for your nose.
+
+Setup also runs after a Reset.
+
+HOW IT WORKS FOR VISITORS
+------------------------------------------------------------
+Click the booper (within 15 meters of the wearer). Pick a target
+area, then pick an action. The action plays in nearby chat with
+both names, plus a burst of hearts and a blush pulse. From farther
+away, clicking tells you to come closer.
+
+If consent is ON, the visitor sees "Getting permission to
+<action> <your name>..." and you get an approval dialog with
+three buttons: YES_ALLOW lets it happen once, TRUST_ALLOW
+lets it happen and remembers that person as a trusted
+visitor, NO_DENY turns it down. If you do not answer within
+30 seconds, the request times out. Only one request waits at
+a time; extra ones are asked to try again.
+
+After a visitor action plays, that visitor has to wait a few
+seconds before their next one, so nobody can spam. The same
+wait applies after a denied request: a turned-down visitor
+cannot immediately ask again.
+
+BACK returns to the target area menu.
+
+A menu stays live for about a minute after you touch the
+booper. If its buttons stop responding, touch the booper
+again for a fresh menu.
+
+Every visitor action adds to the boop count, which floats over
+the booper for about ten seconds before fading.
+
+OWNER SETTINGS
+------------------------------------------------------------
+The SETTINGS button appears on your main menu only.
+
+Lock          - Locks the booper. Visitors are turned away
+                 until you unlock it.
+Pronouns      - Change your pronoun set at any time.
+Name          - Opens a box to type a nickname, up to 30
+                characters. It replaces your display name in
+                the booper's chat lines, the consent dialogs,
+                and the boop counter. Leave the box blank and
+                submit to go back to your display name.
+Consent: ON / - Shows the current consent state. Pressing it
+Consent: OFF    flips it. ON means you approve each visitor
+                 action; OFF means actions play immediately.
+Sounds: On /  - Shows whether custom sounds play. Pressing it
+Sounds: Off     flips the setting.
+Particles: On / - Same, for the heart burst effect.
+Particles: Off
+Manual Blush  - Tests the heart burst and blush pulse.
+Help          - Gives you the help notecard.
+Reset         - Full factory reset. Clears your saved settings
+                 and re-runs setup.
+BACK          - Returns to the main menu.
+Trusted       - Only shown while consent is ON. Trusted
+                visitors skip the permission check. Add people
+                from the approval dialog (TRUST_ALLOW) or
+                clear the list here.
+
+THE BOOP COUNTER
+------------------------------------------------------------
+Every visitor interaction adds one to a running total. The
+count floats above the booper for about ten seconds after each
+action, then fades until the next one. The line reads "<your
+name> has been booped N times!" - with your nickname if you
+set one. The total is stored on the object and survives taking
+it into inventory, re-rezzing, and script resets. Only a full
+factory Reset clears it.
+
+LOCK MODE
+------------------------------------------------------------
+While locked, visitors get an access denied message and no
+menus. The owner can Unlock or Reset from the locked menu.
+Unlocking keeps your saved settings; it does not re-run setup.
+
+ADDING YOUR OWN SOUNDS AND TEXTURES
+------------------------------------------------------------
+The booper ships with no sounds or textures. Add your own:
+
+Sounds    - Put a sound in the object's contents named like a
+            menu button: "Boop", "kiss", "Ear Nibble" -
+            capitalization does not matter. It plays whenever
+            that action runs.
+Texture   - Put any texture in the contents. The heart burst
+            uses the first texture found, whatever its name.
+
+Remove them any time. Missing assets are skipped silently, so
+the booper works with or without them. You can also switch
+sounds or particles off from Settings without removing
+anything from the contents.
+
+SAVED SETTINGS
+------------------------------------------------------------
+Your pronouns, nickname, consent choice, and the sounds and
+particles toggles are stored on the object itself. They survive taking
+it into inventory, re-rezzing, and script resets. A factory
+Reset clears them, along with the boop count and the trusted
+list.
+
+UPDATES AND SOURCE CODE
+------------------------------------------------------------
+The source code is published at:
+https://github.com/comraderachel/opossum-labs-all-purpose-booper/
+
+To update to a newer version: copy the new script text from
+the repo, open the script inside your booper's contents, select
+all, and paste the new version over it. Your saved settings
+live on the object itself, so they carry over.
+
+If your own modifications break the script, the repo always
+has a clean original copy to paste back in.
+
+PERMISSIONS AND LICENSE
+------------------------------------------------------------
+The booper object is copy and modify for you, but it is not
+transferable. Buy it on the account that will wear it.
+
+The SCRIPT inside the object is full perm and licensed under
+the Mozilla Public License 2.0 (MPL-2.0). The object is
+modify, so you can open its contents, take the script out,
+change it, and share it with anyone. The script is MPL-2.0
+and must remain full permission and source-visible if you
+redistribute it. The canonical source is the GitHub repo
+listed above.
+
+Any sounds and textures you add to the contents are your own
+items. The script only plays and displays them by name.
+
+TROUBLESHOOTING
+------------------------------------------------------------
+Told you are too far away       - Get within 15 meters of the
+                                  wearer and click again.
+Nothing happens when clicking   - The booper is probably locked.
+Menu buttons stop responding    - The menu expired. Touch the
+                                  booper again for a fresh menu.
+No sound or hearts               - Add your own sound or
+                                  texture (see above), or switch
+                                  Sounds or Particles back on in
+                                  Settings.
+A visitor action never plays     - Consent is ON and the
+                                  request timed out after 30
+                                  seconds unanswered.
+Setup dialog keeps appearing     - The booper was reset, or it
+                                  changed owners. This is
+                                  expected.
+Settings were lost               - Settings persist across
+                                  re-rezzes. If they do not,
+                                  contact support.
+
+------------------------------------------------------------
+Made by Opossum Labs.
+Support: rachel.possum (in-world)
+============================================================
