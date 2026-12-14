@@ -52,7 +52,7 @@ shipped with.
 
 ## 3.0 - 2026-11-03
 
-- First public release.
+- First open source release; earlier versions were closed source.
 - 40 actions across seven target areas: forehead, nose, ears, cheeks,
   muzzle, lips, and neck.
 - Pronoun support for the wearer (He/Him, She/Her, They/Them); toucher
